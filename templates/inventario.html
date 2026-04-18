@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Inventario de Piezas</title>
+</head>
+<body>
+    <h2>Gestión de Inventario</h2>
+    <a href="{{ url_for('logout') }}">Cerrar Sesion</a>
+    
+    <h3>Registrar Nueva Pieza</h3>
+    <form method="POST" action="">
+        Nombre: <input type="text" name="nombre" id="nombre" required><br>
+        Codigo: <input type="text" name="codigo" id="codigo" required><br>
+        Precio: <input type="number" step="0.01" name="precio" id="precio" required><br>
+        Cantidad: <input type="number" name="cantidad" id="cantidad" required><br>
+        <input type="submit" id="btn_guardar" value="Guardar Pieza">
+    </form>
+
+    <h3>Catálogo Actual</h3>
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Codigo</th>
+            <th>Precio</th>
+            <th>Cantidad</th>
+        </tr>
+        {% for pieza in piezas %}
+        <tr>
+            <td>{{ pieza['id'] }}</td>
+            <td>{{ pieza['nombre'] }}</td>
+            <td>{{ pieza['codigo'] }}</td>
+            <td>${{ pieza['precio'] }}</td>
+            <td>{{ pieza['cantidad'] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login - Inventario</title>
+</head>
+<body>
+    <h2>Iniciar Sesion</h2>
+    {% if error %}
+        <p style="color: red;">{{ error }}</p>
+    {% endif %}
+    <form method="POST" action="">
+        <label>Usuario:</label><br>
+        <input type="text" name="usuario" id="usuario" required><br><br>
+        
+        <label>Contraseña:</label><br>
+        <input type="password" name="password" id="password" required><br><br>
+        
+        <input type="submit" id="btn_login" value="Entrar">
+    </form>
+</body>
+</html>
